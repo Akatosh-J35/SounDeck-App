@@ -1,0 +1,251 @@
+:root {
+      --bg-primary: #F4F1EA;
+      --bg-surface: #EBE7DE;
+      --bg-card: #F4F1EA;
+      --text-primary: #000000;
+      --text-secondary: #3A3832;
+      --text-muted: #68645B;
+      --accent: #000000;
+      --accent-contrast: #F4F1EA;
+      --border-color: #000000;
+      --border-width: 1.5px;
+      --card-shadow: none;
+      --glow-shadow: none;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #121214;
+      --bg-surface: #1C1C20;
+      --bg-card: #18181B;
+      --text-primary: #F4F4F6;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #00E5FF;
+      --accent-contrast: #09090B;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --border-width: 1px;
+      --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+      --glow-shadow: none;
+    }
+
+    [data-theme="neon"] {
+      --bg-primary: #060609;
+      --bg-surface: #0D0D12;
+      --bg-card: #0A0A0E;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #00E676;
+      --accent-contrast: #04130A;
+      --border-color: rgba(0, 230, 118, 0.28);
+      --border-width: 1px;
+      --card-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.85);
+      --glow-shadow: 0 0 24px rgba(0, 230, 118, 0.18);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #FAFAFA;
+      --bg-surface: #F0F0F2;
+      --bg-card: #FFFFFF;
+      --text-primary: #18181B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --accent: #F50057;
+      --accent-contrast: #FFFFFF;
+      --border-color: rgba(24, 24, 27, 0.12);
+      --border-width: 1px;
+      --card-shadow: 0 20px 40px -15px rgba(24, 24, 27, 0.08);
+      --glow-shadow: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .themed-surface {
+      background-color: var(--bg-surface);
+      border: var(--border-width) solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .themed-card {
+      background-color: var(--bg-card);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--card-shadow), var(--glow-shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      border: var(--border-width) solid var(--accent);
+      box-shadow: var(--glow-shadow);
+      transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: var(--border-width) solid var(--border-color);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+      transform: translateY(-1px);
+    }
+
+    .theme-pill {
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .theme-pill.active {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 600;
+    }
+
+    /* Sliders horizontales estilo SounDeck (barra + indicador vertical) */
+    input[type="range"].eq-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) var(--val-pct, 50%),
+        var(--bg-surface) var(--val-pct, 50%),
+        var(--bg-surface) 100%
+      );
+      border: 1px solid var(--border-color);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].eq-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 4px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 1.5px var(--bg-card);
+      cursor: pointer;
+    }
+
+    input[type="range"].eq-slider::-moz-range-thumb {
+      width: 4px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 1.5px solid var(--bg-card);
+      cursor: pointer;
+    }
+
+    /* Botones de preajuste del ecualizador */
+    .eq-preset-btn {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      transition: all 0.18s ease;
+    }
+
+    .eq-preset-btn.active {
+      background-color: color-mix(in srgb, var(--accent) 18%, var(--bg-card));
+      color: var(--text-primary);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Interruptor de encendido del ecualizador */
+    .eq-switch {
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      position: relative;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .eq-switch[aria-checked="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .eq-switch-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--text-primary);
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .eq-switch[aria-checked="true"] .eq-switch-thumb {
+      transform: translateX(18px);
+      background-color: var(--accent-contrast);
+    }
+
+    /* Bandeja deslizable (Bottom Sheet) */
+    #eq-sheet {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #eq-backdrop {
+      transition: opacity 0.24s ease;
+    }
+
+/* Isotipo de SounDeck con color reactivo según el tema */
+.brand-logo-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border-color);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  display: block;
+  background-color: var(--accent);
+  -webkit-mask: url("logo.png") no-repeat center / contain;
+  mask: url("logo.png") no-repeat center / contain;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.group:hover .brand-logo {
+  transform: scale(1.06);
+}
+
+[data-theme="neon"] .brand-logo-wrap {
+  box-shadow: var(--glow-shadow);
+}

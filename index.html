@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="eink">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SounDeck — Tu música local. Sin ruido.</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="antialiased selection:opacity-90">
+
+  <!-- Barra de navegación superior -->
+  <header class="sticky top-0 z-40 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent); border-bottom: var(--border-width) solid var(--border-color);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Marca -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="brand-logo-wrap">
+          <span class="brand-logo" role="img" aria-label="Logo de SounDeck"></span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-bold tracking-tight text-base sm:text-lg">SounDeck</span>
+          <span class="font-mono-code text-[11px] px-1.5 py-0.5 rounded-md themed-surface" style="color: var(--text-secondary);">v1.0.2-beta</span>
+        </div>
+      </a>
+
+      <!-- Selector en vivo de los 4 temas -->
+      <div class="flex items-center gap-1 p-1 rounded-xl themed-surface" role="group" aria-label="Selector de tema visual">
+        <button type="button" data-set-theme="eink" class="theme-pill active text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">E-Ink</button>
+        <button type="button" data-set-theme="dark" class="theme-pill text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">Dark</button>
+        <button type="button" data-set-theme="neon" class="theme-pill text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">Neon</button>
+        <button type="button" data-set-theme="light" class="theme-pill text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-20">
+
+    <!-- 1. SECCIÓN HERO + REPRODUCTOR INTERACTIVO -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <!-- Columna izquierda: Propuesta de valor -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full themed-surface text-xs font-medium" style="color: var(--text-secondary);">
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
+          <span>Reproductor local para Android • Gratis y sin anuncios</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+          Tu música local.<br />
+          <span style="color: var(--text-secondary);">Sin ruido. Sin trampas.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg leading-relaxed max-w-xl" style="color: var(--text-secondary);">
+          Construido para quienes solo quieren escuchar su propia biblioteca de audio con respuesta visual en tiempo real, ecualización nativa y cero interrupciones.
+        </p>
+
+        <!-- Botones principales -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <a href="https://ko-fi.com/akatosh_j35" target="_blank" rel="noopener noreferrer" class="btn-primary px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2">
+            <span>Descargar y apoyar en Ko-fi</span>
+            <span aria-hidden="true">☕</span>
+          </a>
+          <a href="https://github.com/Akatosh-J35/SounDeck-App/releases" target="_blank" rel="noopener noreferrer" class="btn-secondary px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2">
+            <span>APK directo (GitHub Releases)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Píldoras rápidas -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-mono-code" style="color: var(--text-muted);">
+          <span>• Android 8.0+</span>
+          <span>• 100 % Offline</span>
+          <span>• Cero rastreo</span>
+          <span>• 4 Temas visuales</span>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Maqueta interactiva de SounDeck -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative overflow-hidden w-full max-w-[340px] rounded-3xl p-5 themed-card space-y-4">
+          <!-- Cabecera interna de la app -->
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-mono-code font-medium" style="color: var(--text-secondary);">Visualizer Reactivo</span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="toggle-eq-btn" class="px-2.5 py-1 rounded-lg themed-surface font-mono-code text-[11px] inline-flex items-center gap-1.5 cursor-pointer" title="Abrir bandeja del ecualizador">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="4" y1="21" x2="4" y2="14"></line>
+                  <line x1="4" y1="10" x2="4" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12" y2="3"></line>
+                  <line x1="20" y1="21" x2="20" y2="16"></line>
+                  <line x1="20" y1="12" x2="20" y2="3"></line>
+                  <line x1="2" y1="14" x2="6" y2="14"></line>
+                  <line x1="10" y1="8" x2="14" y2="8"></line>
+                  <line x1="18" y1="16" x2="22" y2="16"></line>
+                </svg>
+                <span>EQ</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Lienzo táctil del visualizador -->
+          <div id="visualizer-box" class="relative w-full aspect-square rounded-2xl themed-surface overflow-hidden cursor-pointer select-none flex flex-col justify-between p-3" title="Toca para alternar entre los 4 visualizadores">
+            <div class="flex items-center justify-end z-10">
+              <span id="visualizer-label" class="text-[11px] font-mono-code font-semibold" style="color: var(--accent);">
+                Círculo de Tinta
+              </span>
+            </div>
+
+            <canvas id="soundeck-canvas" class="absolute inset-0 w-full h-full"></canvas>
+          </div>
+
+          <!-- Información de pista e indicación del visualizador -->
+          <div class="flex items-center justify-between pt-1">
+            <div class="min-w-0 pr-2">
+              <p id="track-title" class="font-mono-code font-bold text-sm truncate">Toca el visualizador</p>
+              <p id="track-artist" class="font-mono-code text-xs truncate" style="color: var(--text-secondary);">Modo 1/4 • Alterna entre los 4 estilos</p>
+            </div>
+            <button type="button" id="fav-btn" class="p-2 rounded-xl themed-surface cursor-pointer" aria-label="Marcar como favorito">
+              <svg id="fav-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Barra de progreso -->
+          <div class="space-y-1.5">
+            <div class="w-full h-2 rounded-full themed-surface overflow-hidden">
+              <div id="progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 42%; background-color: var(--accent);"></div>
+            </div>
+            <div class="flex justify-between font-mono-code text-[10px]" style="color: var(--text-muted);">
+              <span id="time-elapsed">2:00</span>
+              <span id="time-total">4:38</span>
+            </div>
+          </div>
+
+          <!-- Controles de reproducción -->
+          <div class="flex items-center justify-center gap-5 pt-1">
+            <button type="button" id="prev-btn" class="p-2.5 rounded-xl themed-surface cursor-pointer" aria-label="Pista anterior">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+              </svg>
+            </button>
+
+            <button type="button" id="play-pause-btn" class="w-12 h-12 rounded-full btn-primary flex items-center justify-center cursor-pointer" aria-label="Reproducir o pausar">
+              <svg id="play-icon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg id="pause-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+
+            <button type="button" id="next-btn" class="p-2.5 rounded-xl themed-surface cursor-pointer" aria-label="Siguiente pista">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Fondo semitransparente de la bandeja del ecualizador -->
+          <div id="eq-backdrop" class="absolute inset-0 z-20 opacity-0 pointer-events-none" style="background-color: rgba(0, 0, 0, 0.45);" aria-hidden="true"></div>
+
+          <!-- Bandeja inferior (Bottom Sheet) estilo Ecualizador SounDeck -->
+          <div id="eq-sheet" class="absolute inset-x-0 bottom-0 z-30 rounded-t-3xl p-4 pt-2.5 space-y-3 translate-y-full max-h-[90%] overflow-y-auto" style="background-color: var(--bg-card); border-top: var(--border-width) solid var(--border-color); box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.28);" role="dialog" aria-label="Ecualizador SounDeck" aria-hidden="true">
+            <!-- Tirador superior para cerrar la bandeja -->
+            <button type="button" id="close-eq-btn" class="w-full flex justify-center py-1 cursor-pointer" aria-label="Cerrar ecualizador">
+              <span class="w-10 h-1 rounded-full" style="background-color: var(--text-muted); opacity: 0.55;"></span>
+            </button>
+
+            <!-- Encabezado con interruptor maestro -->
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm tracking-tight">Ecualizador SounDeck</span>
+              <button type="button" id="eq-master-toggle" class="eq-switch cursor-pointer" role="switch" aria-checked="true" aria-label="Activar o desactivar ecualizador">
+                <span class="eq-switch-thumb"></span>
+              </button>
+            </div>
+
+            <!-- Contenedor de controles (se atenúa cuando el EQ está apagado) -->
+            <div id="eq-controls-wrap" class="space-y-3 transition-opacity duration-200">
+              <!-- Preajustes de sonido -->
+              <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="Preajustes de ecualización">
+                <button type="button" data-eq-preset="plano" class="eq-preset-btn active text-[11px] font-mono-code py-1.5 px-1 rounded-lg cursor-pointer">Plano</button>
+                <button type="button" data-eq-preset="graves" class="eq-preset-btn text-[11px] font-mono-code py-1.5 px-1 rounded-lg cursor-pointer">Graves</button>
+                <button type="button" data-eq-preset="vocal" class="eq-preset-btn text-[11px] font-mono-code py-1.5 px-1 rounded-lg cursor-pointer">Vocal</button>
+                <button type="button" data-eq-preset="acustico" class="eq-preset-btn text-[11px] font-mono-code py-1.5 px-1 rounded-lg cursor-pointer">Acústico</button>
+              </div>
+
+              <!-- 5 Bandas de Frecuencia en filas horizontales -->
+              <div class="space-y-2">
+                <p class="text-[11px] font-semibold" style="color: var(--text-secondary);">Bandas de Frecuencia</p>
+
+                <div class="grid grid-cols-[48px_1fr_42px] items-center gap-2.5 font-mono-code text-[11px]">
+                  <span style="color: var(--text-secondary);">60 Hz</span>
+                  <input type="range" min="-10" max="10" step="1" value="0" data-band="0" class="eq-slider" style="--val-pct: 50%;" aria-label="60 Hz" />
+                  <span data-band-readout="0" class="text-right tabular-nums" style="color: var(--text-secondary);">0 dB</span>
+                </div>
+
+                <div class="grid grid-cols-[48px_1fr_42px] items-center gap-2.5 font-mono-code text-[11px]">
+                  <span style="color: var(--text-secondary);">230 Hz</span>
+                  <input type="range" min="-10" max="10" step="1" value="0" data-band="1" class="eq-slider" style="--val-pct: 50%;" aria-label="230 Hz" />
+                  <span data-band-readout="1" class="text-right tabular-nums" style="color: var(--text-secondary);">0 dB</span>
+                </div>
+
+                <div class="grid grid-cols-[48px_1fr_42px] items-center gap-2.5 font-mono-code text-[11px]">
+                  <span style="color: var(--text-secondary);">910 Hz</span>
+                  <input type="range" min="-10" max="10" step="1" value="0" data-band="2" class="eq-slider" style="--val-pct: 50%;" aria-label="910 Hz" />
+                  <span data-band-readout="2" class="text-right tabular-nums" style="color: var(--text-secondary);">0 dB</span>
+                </div>
+
+                <div class="grid grid-cols-[48px_1fr_42px] items-center gap-2.5 font-mono-code text-[11px]">
+                  <span style="color: var(--text-secondary);">3.6 kHz</span>
+                  <input type="range" min="-10" max="10" step="1" value="0" data-band="3" class="eq-slider" style="--val-pct: 50%;" aria-label="3.6 kHz" />
+                  <span data-band-readout="3" class="text-right tabular-nums" style="color: var(--text-secondary);">0 dB</span>
+                </div>
+
+                <div class="grid grid-cols-[48px_1fr_42px] items-center gap-2.5 font-mono-code text-[11px]">
+                  <span style="color: var(--text-secondary);">14 kHz</span>
+                  <input type="range" min="-10" max="10" step="1" value="0" data-band="4" class="eq-slider" style="--val-pct: 50%;" aria-label="14 kHz" />
+                  <span data-band-readout="4" class="text-right tabular-nums" style="color: var(--text-secondary);">0 dB</span>
+                </div>
+              </div>
+
+              <!-- Refuerzo de Graves (Bass Boost) -->
+              <div class="pt-1 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-semibold" style="color: var(--text-secondary);">Refuerzo de Graves (Bass Boost)</span>
+                  <span id="bass-boost-readout" class="font-mono-code tabular-nums" style="color: var(--text-secondary);">0%</span>
+                </div>
+                <input type="range" id="bass-boost-slider" min="0" max="100" step="5" value="0" class="eq-slider" style="--val-pct: 0%;" aria-label="Refuerzo de Graves" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PILARES DE CARACTERÍSTICAS -->
+    <section class="space-y-6">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Diseñado para escuchar sin fricción</h2>
+        <p class="text-sm" style="color: var(--text-secondary);">Todo lo esencial en un reproductor local ligero, sin servicios en la nube.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl themed-card space-y-2">
+          <div class="font-mono-code text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">01 / Privacidad</div>
+          <h3 class="font-bold text-base">100% Offline</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            No necesita conexión a internet ni servidores externos. Tus archivos permanecen siempre en tu dispositivo.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl themed-card space-y-2">
+          <div class="font-mono-code text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">02 / Cero Ruido</div>
+          <h3 class="font-bold text-base">Sin anuncios ni pagos</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Cero banners, cero interrupciones entre canciones y cero suscripciones ocultas.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl themed-card space-y-2">
+          <div class="font-mono-code text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">03 / Audio Real</div>
+          <h3 class="font-bold text-base">4 Visualizadores + EQ</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Barras Verticales, Osciloscopio, Espectrograma y Círculo de Tinta junto a un ecualizador de 5 bandas.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl themed-card space-y-2">
+          <div class="font-mono-code text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">04 / Estética</div>
+          <h3 class="font-bold text-base">4 Temas Visuales</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Alterna al instante entre Tinta Electrónica (E-Ink), Dark, Neon y Light según la luz del entorno.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TABLA COMPARATIVA: SOUNDECK VS OTROS -->
+    <section class="space-y-6">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">SounDeck vs. Otros reproductores</h2>
+        <p class="text-sm" style="color: var(--text-secondary);">Comparativa directa frente a los reproductores gratuitos habituales en Android.</p>
+      </div>
+
+      <div class="rounded-3xl overflow-hidden themed-card">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr style="border-bottom: var(--border-width) solid var(--border-color);">
+                <th class="py-4 px-5 text-xs font-mono-code uppercase tracking-wider" style="color: var(--text-muted);">Característica</th>
+                <th class="py-4 px-5 text-center font-bold text-sm" style="background-color: #9E7B56; color: #FFFFFF;">SounDeck</th>
+                <th class="py-4 px-5 text-center text-xs font-mono-code uppercase tracking-wider" style="color: var(--text-muted);">Otros</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color: var(--border-color);">
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="py-3.5 px-5 text-sm font-medium">Sin anuncios</td>
+                <td class="py-3.5 px-5 text-center font-bold text-base" style="background-color: color-mix(in srgb, #9E7B56 18%, transparent);">✓</td>
+                <td class="py-3.5 px-5 text-center font-bold text-base" style="color: var(--text-muted);">✕</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="py-3.5 px-5 text-sm font-medium">100% Offline (sin internet)</td>
+                <td class="py-3.5 px-5 text-center font-bold text-base" style="background-color: color-mix(in srgb, #9E7B56 18%, transparent);">✓</td>
+                <td class="py-3.5 px-5 text-center font-bold text-base" style="color: var(--text-muted);">✕</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="py-3.5 px-5 text-sm font-medium">Totalmente gratis</td>
+                <td class="py-3.5 px-5 text-center font-bold text-base" style="background-color: color-mix(in srgb, #9E7B56 18%, transparent);">✓</td>
+                <td class="py-3.5 px-5 text-center font-bold text-base" style="color: var(--text-muted);">✕</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="py-3.5 px-5 text-sm font-medium">Cero rastreo de datos</td>
+                <td class="py-3.5 px-5 text-center font-bold text-base" style="background-color: color-mix(in srgb, #9E7B56 18%, transparent);">✓</td>
+                <td class="py-3.5 px-5 text-center font-bold text-base" style="color: var(--text-muted);">✕</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="py-3.5 px-5 text-sm font-medium">4 visualizadores y EQ de 5 bandas</td>
+                <td class="py-3.5 px-5 text-center font-bold text-base" style="background-color: color-mix(in srgb, #9E7B56 18%, transparent);">✓</td>
+                <td class="py-3.5 px-5 text-center text-xs font-mono-code" style="color: var(--text-muted);">—</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 text-sm font-medium">4 temas visuales (incluye E-Ink)</td>
+                <td class="py-3.5 px-5 text-center font-bold text-base" style="background-color: color-mix(in srgb, #9E7B56 18%, transparent);">✓</td>
+                <td class="py-3.5 px-5 text-center text-xs font-mono-code" style="color: var(--text-muted);">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. META GOOGLE PLAY STORE Y DESCARGAS -->
+    <section class="rounded-3xl p-6 sm:p-10 themed-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2.5 max-w-xl">
+        <div class="font-mono-code text-xs uppercase tracking-wider font-semibold" style="color: var(--accent);">
+          Meta Comunitaria • Google Play Store
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">
+          Ayuda a llevar SounDeck a Play Store
+        </h2>
+        <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+          SounDeck es gratuito y libre de anuncios. Puedes descargar el APK directamente desde el repositorio oficial de lanzamientos o apoyar en Ko-fi para financiar la publicación oficial en Google Play Store.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
+        <a href="https://ko-fi.com/akatosh_j35" target="_blank" rel="noopener noreferrer" class="btn-primary px-6 py-3 rounded-xl font-semibold text-sm text-center">
+          ☕ Apoyar en Ko-fi
+        </a>
+        <a href="https://github.com/Akatosh-J35/SounDeck-App/releases" target="_blank" rel="noopener noreferrer" class="btn-secondary px-6 py-3 rounded-xl font-semibold text-sm text-center">
+          📦 Ir a GitHub Releases
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-code" style="border-top: var(--border-width) solid var(--border-color); color: var(--text-muted);">
+    <span>SounDeck © 2026 • Desarrollado por Akatosh-J35</span>
+    <div class="flex items-center gap-5">
+      <a href="https://github.com/Akatosh-J35/SounDeck-App/releases" target="_blank" rel="noopener noreferrer" class="hover:underline">Releases</a>
+      <a href="https://ko-fi.com/akatosh_j35" target="_blank" rel="noopener noreferrer" class="hover:underline">Ko-fi</a>
+      <a href="https://instagram.com/soundeck.app" target="_blank" rel="noopener noreferrer" class="hover:underline">@soundeck.app</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Estado inicial con Tema E-Ink y visualizador Círculo de Tinta
+      const htmlEl = document.documentElement;
+      const themeButtons = document.querySelectorAll('[data-set-theme]');
+      const canvas = document.getElementById('soundeck-canvas');
+      const ctx = canvas.getContext('2d');
+      const visualizerBox = document.getElementById('visualizer-box');
+      const visualizerLabel = document.getElementById('visualizer-label');
+      const playPauseBtn = document.getElementById('play-pause-btn');
+      const playIcon = document.getElementById('play-icon');
+      const pauseIcon = document.getElementById('pause-icon');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const favBtn = document.getElementById('fav-btn');
+      const favIcon = document.getElementById('fav-icon');
+      const toggleEqBtn = document.getElementById('toggle-eq-btn');
+      const closeEqBtn = document.getElementById('close-eq-btn');
+      const eqBackdrop = document.getElementById('eq-backdrop');
+      const eqSheet = document.getElementById('eq-sheet');
+      const eqMasterToggle = document.getElementById('eq-master-toggle');
+      const eqControlsWrap = document.getElementById('eq-controls-wrap');
+      const eqPresetButtons = document.querySelectorAll('[data-eq-preset]');
+      const eqSliders = document.querySelectorAll('.eq-slider[data-band]');
+      const bassBoostSlider = document.getElementById('bass-boost-slider');
+      const bassBoostReadout = document.getElementById('bass-boost-readout');
+      const trackTitle = document.getElementById('track-title');
+      const trackArtist = document.getElementById('track-artist');
+      const timeElapsed = document.getElementById('time-elapsed');
+      const timeTotal = document.getElementById('time-total');
+      const progressBar = document.getElementById('progress-bar');
+
+      const modes = [
+        { id: 'ink', label: 'Círculo de Tinta', elapsed: '2:00', total: '4:38', pct: 42 },
+        { id: 'bars', label: 'Barras Verticales', elapsed: '1:06', total: '3:29', pct: 31 },
+        { id: 'scope', label: 'Osciloscopio', elapsed: '1:33', total: '2:01', pct: 76 },
+        { id: 'spectro', label: 'Espectrograma', elapsed: '2:06', total: '3:50', pct: 55 }
+      ];
+
+      // Curvas exactas de los preajustes de SounDeck (en dB)
+      const eqPresets = {
+        plano: [0, 0, 0, 0, 0],
+        graves: [6, 4, 1, 0, -1],
+        vocal: [-2, 0, 4, 3, 1],
+        acustico: [4, 2, 2, 3, 4]
+      };
+
+      let currentModeIndex = 0;
+      let isPlaying = true;
+      let isFavorite = false;
+      let isEqOpen = false;
+      let eqEnabled = true;
+      let bandDb = [0, 0, 0, 0, 0];
+      let bassBoostPct = 0;
+      let phase = 0;
+
+      // Convierte dB y Bass Boost en el factor de amplitud para el visualizador
+      function getEffectiveGain(bandIdx) {
+        if (!eqEnabled) return 1.0;
+        const dbFactor = 1.0 + (bandDb[bandIdx] / 10) * 0.42;
+        const bassExtra =
+          bandIdx === 0 ? (bassBoostPct / 100) * 0.32 :
+          bandIdx === 1 ? (bassBoostPct / 100) * 0.16 : 0;
+        return Math.max(0.5, Math.min(1.65, dbFactor + bassExtra));
+      }
+
+      // Actualiza visualmente cada slider horizontal y su etiqueta dB
+      function updateBandUI(bandIdx, dbValue) {
+        bandDb[bandIdx] = dbValue;
+        const slider = document.querySelector(`.eq-slider[data-band="${bandIdx}"]`);
+        const readout = document.querySelector(`[data-band-readout="${bandIdx}"]`);
+        const pct = ((dbValue + 10) / 20) * 100;
+        if (slider) {
+          slider.value = String(dbValue);
+          slider.style.setProperty('--val-pct', `${pct}%`);
+        }
+        if (readout) {
+          readout.textContent = dbValue > 0 ? `+${dbValue} dB` : `${dbValue} dB`;
+        }
+      }
+
+      // Abre o cierra la bandeja del ecualizador dentro del reproductor
+      function setEqSheetOpen(open) {
+        isEqOpen = open;
+        eqSheet.classList.toggle('translate-y-full', !open);
+        eqSheet.setAttribute('aria-hidden', String(!open));
+        eqBackdrop.classList.toggle('opacity-0', !open);
+        eqBackdrop.classList.toggle('pointer-events-none', !open);
+      }
+
+      // Sincroniza etiqueta, contador de modo y barra al cambiar visualizador
+      function updateVisualizerMode(index) {
+        currentModeIndex = (index + modes.length) % modes.length;
+        const m = modes[currentModeIndex];
+        visualizerLabel.textContent = m.label;
+        trackTitle.textContent = 'Toca el visualizador';
+        trackArtist.textContent = `Modo ${currentModeIndex + 1}/${modes.length} • Alterna entre los 4 estilos`;
+        timeElapsed.textContent = m.elapsed;
+        timeTotal.textContent = m.total;
+        progressBar.style.width = m.pct + '%';
+      }
+
+      // Cambio de tema visual
+      themeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-set-theme');
+          htmlEl.setAttribute('data-theme', selected);
+          themeButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // Alternar visualizador al tocar el lienzo
+      visualizerBox.addEventListener('click', () => {
+        updateVisualizerMode(currentModeIndex + 1);
+      });
+
+      // Play / Pausa
+      playPauseBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        playIcon.classList.toggle('hidden', isPlaying);
+        pauseIcon.classList.toggle('hidden', !isPlaying);
+      });
+
+      // Los botones anterior/siguiente también recorren los 4 visualizadores
+      prevBtn.addEventListener('click', () => {
+        updateVisualizerMode(currentModeIndex - 1);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        updateVisualizerMode(currentModeIndex + 1);
+      });
+
+      // Favorito
+      favBtn.addEventListener('click', () => {
+        isFavorite = !isFavorite;
+        favIcon.setAttribute('fill', isFavorite ? 'currentColor' : 'none');
+        favIcon.style.color = isFavorite ? 'var(--accent)' : 'currentColor';
+      });
+
+      // Controles de la bandeja del Ecualizador SounDeck
+      toggleEqBtn.addEventListener('click', () => {
+        setEqSheetOpen(!isEqOpen);
+      });
+
+      closeEqBtn.addEventListener('click', () => {
+        setEqSheetOpen(false);
+      });
+
+      eqBackdrop.addEventListener('click', () => {
+        setEqSheetOpen(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isEqOpen) {
+          setEqSheetOpen(false);
+        }
+      });
+
+      // Interruptor maestro del ecualizador
+      eqMasterToggle.addEventListener('click', () => {
+        eqEnabled = !eqEnabled;
+        eqMasterToggle.setAttribute('aria-checked', String(eqEnabled));
+        eqControlsWrap.style.opacity = eqEnabled ? '1' : '0.45';
+        eqControlsWrap.style.pointerEvents = eqEnabled ? 'auto' : 'none';
+      });
+
+      // Preajustes (Plano, Graves, Vocal, Acústico)
+      eqPresetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const presetKey = btn.getAttribute('data-eq-preset');
+          const values = eqPresets[presetKey];
+          if (!values) return;
+          values.forEach((db, idx) => updateBandUI(idx, db));
+          eqPresetButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // Ajuste manual por banda (desmarca el preajuste activo)
+      eqSliders.forEach((slider) => {
+        slider.addEventListener('input', (e) => {
+          const band = Number(e.target.getAttribute('data-band'));
+          const dbValue = parseInt(e.target.value, 10);
+          updateBandUI(band, dbValue);
+          eqPresetButtons.forEach((b) => b.classList.remove('active'));
+        });
+      });
+
+      // Control de Refuerzo de Graves (Bass Boost)
+      bassBoostSlider.addEventListener('input', (e) => {
+        bassBoostPct = parseInt(e.target.value, 10);
+        bassBoostSlider.style.setProperty('--val-pct', `${bassBoostPct}%`);
+        bassBoostReadout.textContent = `${bassBoostPct}%`;
+      });
+
+      // Adaptación responsiva del canvas
+      function resizeCanvas() {
+        const rect = visualizerBox.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+
+      resizeCanvas();
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(resizeCanvas).observe(visualizerBox);
+      } else {
+        window.addEventListener('resize', resizeCanvas);
+      }
+
+      function drawRoundedBar(x, y, width, height, radius) {
+        const r = Math.min(radius, width / 2, height / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + width - r, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+        ctx.lineTo(x + width, y + height - r);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+        ctx.lineTo(x + r, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawVisualizer() {
+        const rect = visualizerBox.getBoundingClientRect();
+        const w = rect.width || 280;
+        const h = rect.height || 280;
+        const accentColor = getComputedStyle(htmlEl).getPropertyValue('--accent').trim() || '#000000';
+        const mode = modes[currentModeIndex].id;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = accentColor;
+        ctx.strokeStyle = accentColor;
+
+        if (isPlaying) {
+          phase += 0.025;
+        }
+
+        if (mode === 'ink') {
+          const cx = w / 2;
+          const cy = h / 2 + 6;
+          const nodes = 16;
+          const baseR = Math.min(w, h) * 0.18;
+          const coords = [];
+
+          for (let i = 0; i < nodes; i++) {
+            const angle = (i / nodes) * Math.PI * 2 + phase * 0.12;
+            const bandIdx = i % 5;
+            const gain = getEffectiveGain(bandIdx);
+            const wobble = isPlaying
+              ? (Math.sin(phase * 1.15 + i * 1.1) * 4.2 + Math.cos(phase * 0.85 - i * 0.8) * 2.2) * gain
+              : 1;
+            const r = Math.max(28, baseR + wobble);
+            coords.push({
+              x: cx + Math.cos(angle) * r,
+              y: cy + Math.sin(angle) * r
+            });
+          }
+
+          ctx.beginPath();
+          for (let i = 0; i < nodes; i++) {
+            const curr = coords[i];
+            const next = coords[(i + 1) % nodes];
+            const midX = (curr.x + next.x) / 2;
+            const midY = (curr.y + next.y) / 2;
+
+            if (i === 0) {
+              const prev = coords[nodes - 1];
+              ctx.moveTo((prev.x + curr.x) / 2, (prev.y + curr.y) / 2);
+            }
+            ctx.quadraticCurveTo(curr.x, curr.y, midX, midY);
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else if (mode === 'bars') {
+          const barCount = 26;
+          const gap = 4;
+          const totalGap = gap * (barCount - 1);
+          const barWidth = Math.max(3, (w - 44 - totalGap) / barCount);
+          const startX = (w - (barWidth * barCount + totalGap)) / 2;
+
+          for (let i = 0; i < barCount; i++) {
+            const norm = i / barCount;
+            const bandIdx = Math.min(4, Math.floor(norm * 5));
+            const gain = getEffectiveGain(bandIdx);
+            const contour = Math.sin(norm * Math.PI * 0.85 + 0.25) * 0.55 + 0.25;
+            const subtleMotion = isPlaying
+              ? (Math.sin(phase * 1.1 + i * 0.28) * 0.14 + Math.cos(phase * 0.7 - i * 0.18) * 0.08)
+              : -0.15;
+            const level = Math.max(0.08, Math.min(0.76, (contour + subtleMotion) * gain));
+            const barH = Math.max(8, level * (h - 68));
+            const x = startX + i * (barWidth + gap);
+            const y = h - 22 - barH;
+
+            drawRoundedBar(x, y, barWidth, barH, 3);
+          }
+        } else if (mode === 'scope') {
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          const points = 80;
+          for (let i = 0; i <= points; i++) {
+            const t = i / points;
+            const x = 18 + t * (w - 36);
+            const bandIdx = Math.min(4, Math.floor(t * 5));
+            const gain = getEffectiveGain(bandIdx);
+            const envelope = Math.sin(t * Math.PI);
+            const amp = isPlaying ? (h * 0.13) * gain * (0.45 + envelope * 0.55) : 2;
+            const y =
+              h / 2 + 6 +
+              Math.sin(phase * 1.3 + t * 11) * amp * 0.65 +
+              Math.cos(phase * 1.9 - t * 17) * amp * 0.35;
+
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        } else if (mode === 'spectro') {
+          const cx = w / 2;
+          const cy = h / 2 + 8;
+          const rays = 36;
+          const innerR = 24;
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = 'round';
+
+          for (let i = 0; i < rays; i++) {
+            const angle = (i / rays) * Math.PI * 2 - Math.PI / 2;
+            const bandIdx = Math.min(4, Math.floor((i / rays) * 5));
+            const gain = getEffectiveGain(bandIdx);
+            const pulse = isPlaying
+              ? (8 + Math.abs(Math.sin(phase * 1.1 + i * 0.35)) * 17) * gain
+              : 5;
+            const outerR = innerR + pulse;
+
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(angle) * innerR, cy + Math.sin(angle) * innerR);
+            ctx.lineTo(cx + Math.cos(angle) * outerR, cy + Math.sin(angle) * outerR);
+            ctx.stroke();
+          }
+        }
+
+        requestAnimationFrame(drawVisualizer);
+      }
+
+      requestAnimationFrame(drawVisualizer);
+    })();
+  </script>
+</body>
+</html>
